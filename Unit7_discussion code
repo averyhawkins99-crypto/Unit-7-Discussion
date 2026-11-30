@@ -1,0 +1,165 @@
+"""
+===========================================================
+UNIT 7 DISCUSSION: SORTING ALGORITHMS (BUBBLE SORT VS MERGE SORT)
+===========================================================
+
+STUDENT INSTRUCTIONS:
+
+This project explores two fundamental sorting algorithms:
+- Bubble Sort (iterative, comparison-based)
+- Merge Sort (recursive, divide-and-conquer)
+
+Your goal is to demonstrate both your coding ability and your
+understanding of algorithm efficiency and behavior.
+"""
+
+
+def bubble_sort(lst):
+    """
+    Sorts a list in ascending order using Bubble Sort without modifying
+    the original list.
+    """
+    # Create a shallow copy so the original input list remains unchanged
+    sorted_list = lst.copy()
+    n = len(sorted_list)
+
+    # Outer loop controls the number of passes through the list
+    for i in range(n):
+        swapped = False
+
+        # Inner loop compares adjacent elements up to the unsorted boundary
+        for j in range(0, n - i - 1):
+            # Swap if the left element is greater than the right element
+            if sorted_list[j] > sorted_list[j + 1]:
+                sorted_list[j], sorted_list[j + 1] = sorted_list[j + 1], sorted_list[j]
+                swapped = True
+
+        # Optimization: if no swaps occurred during a pass, the list is already sorted
+        if not swapped:
+            break
+
+    return sorted_list
+
+
+def merge_sort(lst):
+    """
+    Recursively divides a list into halves, sorts each half, and merges
+    them back together in ascending order.
+    """
+    # Base case: a list with 0 or 1 elements is already sorted
+    if len(lst) <= 1:
+        return lst.copy()
+
+    # Find the midpoint and split the list into left and right halves
+    mid = len(lst) // 2
+    left_half = merge_sort(lst[:mid])
+    right_half = merge_sort(lst[mid:])
+
+    # Merge the two sorted halves into a single sorted list
+    return merge(left_half, right_half)
+
+
+def merge(left, right):
+    """
+    Merges two sorted lists (left and right) into a single sorted list.
+    """
+    merged = []
+    i = 0  # Pointer for the left list
+    j = 0  # Pointer for the right list
+
+    # Compare elements from both lists and append the smaller value first
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+
+    # Append any remaining elements from the left list (if any)
+    while i < len(left):
+        merged.append(left[i])
+        i += 1
+
+    # Append any remaining elements from the right list (if any)
+    while j < len(right):
+        merged.append(right[j])
+        j += 1
+
+    return merged
+
+
+def main():
+    print("=== UNIT 7: SORTING ALGORITHMS ===")
+
+    # ===============================
+    # DATASET #1
+    # ===============================
+    print("\n=== DATASET #1 ===")
+    dataset1 = [64, 25, 12, 22, 11, 90, 38, 5]
+    bubble_res1 = bubble_sort(dataset1)
+    merge_res1 = merge_sort(dataset1)
+
+    print(f"Original Dataset #1: {dataset1}")
+    print(f"Bubble Sort Result:  {bubble_res1}")
+    print(f"Merge Sort Result:   {merge_res1}")
+    print(f"Outputs Match:       {bubble_res1 == merge_res1}")
+
+    # ===============================
+    # DATASET #2
+    # ===============================
+    print("\n=== DATASET #2 ===")
+    dataset2 = [105, -3, 47, 19, 88, 0, -14, 72, 31]
+    bubble_res2 = bubble_sort(dataset2)
+    merge_res2 = merge_sort(dataset2)
+
+    print(f"Original Dataset #2: {dataset2}")
+    print(f"Bubble Sort Result:  {bubble_res2}")
+    print(f"Merge Sort Result:   {merge_res2}")
+    print(f"Comparison: Both algorithms produce identical sorted output ({bubble_res2 == merge_res2}),")
+    print("while leaving the original list intact.")
+
+    # ===============================
+    # EDGE CASES
+    # ===============================
+    print("\n=== EDGE CASE TESTS ===")
+
+    # Edge Case 1: Empty list
+    empty_list = []
+    print("\n1. Empty List:")
+    print(f"   Input:       {empty_list}")
+    print(f"   Bubble Sort: {bubble_sort(empty_list)}")
+    print(f"   Merge Sort:  {merge_sort(empty_list)}")
+    print("   Explanation: Both algorithms handle an empty list without errors.")
+    print("   Bubble Sort skips its loops (n = 0), and Merge Sort immediately hits its base case.")
+
+    # Edge Case 2: Already sorted list
+    sorted_list = [10, 20, 30, 40, 50]
+    print("\n2. Already Sorted List:")
+    print(f"   Input:       {sorted_list}")
+    print(f"   Bubble Sort: {bubble_sort(sorted_list)}")
+    print(f"   Merge Sort:  {merge_sort(sorted_list)}")
+    print("   Explanation: Bubble Sort detects zero swaps on the first pass and exits early in O(n) time.")
+    print("   Merge Sort still splits and merges all sublists in O(n log n) time.")
+
+    # Edge Case 3: Reverse-sorted list
+    reverse_list = [50, 40, 30, 20, 10]
+    print("\n3. Reverse-Sorted List:")
+    print(f"   Input:       {reverse_list}")
+    print(f"   Bubble Sort: {bubble_sort(reverse_list)}")
+    print(f"   Merge Sort:  {merge_sort(reverse_list)}")
+    print("   Explanation: This is Bubble Sort's worst-case scenario, requiring maximum comparisons")
+    print("   and swaps in O(n^2) time, whereas Merge Sort maintains consistent O(n log n) performance.")
+
+    # Edge Case 4: List with duplicate values
+    duplicate_list = [14, 7, 22, 7, 14, 3, 22]
+    print("\n4. List with Duplicate Values:")
+    print(f"   Input:       {duplicate_list}")
+    print(f"   Bubble Sort: {bubble_sort(duplicate_list)}")
+    print(f"   Merge Sort:  {merge_sort(duplicate_list)}")
+    print("   Explanation: Both algorithms preserve relative order for equal values (using '>' in")
+    print("   Bubble Sort and '<=' in Merge Sort), making both implementations stable sorts.")
+
+
+if __name__ == "__main__":
+    main()
